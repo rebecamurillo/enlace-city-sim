@@ -1,0 +1,38 @@
+name: gate
+
+on:
+  push:
+  pull_request:
+
+# One group for both triggers: on push, github.head_ref is empty and
+# github.ref_name is the bare branch (github.ref would be refs/heads/<branch>
+# and would make a second group).
+concurrency:
+  group: gate-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Cache the Playwright browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - run: npm ci
+
+      - run: npx playwright install chromium
+
+      - run: npm run gate
