@@ -1,5 +1,6 @@
 ---
 import { ISLAND_LABEL } from "../islands/placeholder/label";
+import Placeholder from "../islands/placeholder/Placeholder";
 import "../styles/global.css";
 ---
 
@@ -10,5 +11,6 @@ import "../styles/global.css";
   </head>
   <body>
     <h1>{ISLAND_LABEL}</h1>
+    <Placeholder client:only="react" />
   </body>
 </html>
