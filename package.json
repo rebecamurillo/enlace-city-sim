@@ -1,0 +1,9 @@
+{
+  "name": "enlace-city-sim",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "engines": {
+    "node": ">=24.20.0 <25"
+  }
+}
