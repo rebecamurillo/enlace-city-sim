@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "lint": "biome check .",
-    "format": "biome check --write ."
+    "format": "biome check --write .",
+    "test": "vitest run"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -25,8 +26,13 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "^2.6.11",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^6.0.3"
+    "jsdom": "^31.3.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }
