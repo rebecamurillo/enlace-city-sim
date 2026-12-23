@@ -1,0 +1,16 @@
+---
+import { ISLAND_LABEL } from "../islands/placeholder/label";
+import Placeholder from "../islands/placeholder/Placeholder";
+import "../styles/global.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <h1>{ISLAND_LABEL}</h1>
+    <Placeholder client:only="react" />
+  </body>
+</html>
