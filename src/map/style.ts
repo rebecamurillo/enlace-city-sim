@@ -41,6 +41,7 @@ export interface MapStyle {
     "bearing-deg": number;
     "whole-area-distance-m": number;
     "closer-view-distance-m": number;
+    "fly-duration-ms": number;
   };
 }
 
@@ -91,6 +92,7 @@ export const style: MapStyle = {
     "bearing-deg": 20,
     "whole-area-distance-m": 7600,
     "closer-view-distance-m": 1650,
+    "fly-duration-ms": 1500,
   },
 };
 

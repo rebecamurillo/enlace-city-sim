@@ -1,22 +1,42 @@
-import { MapView } from "@deck.gl/core";
+import { MapView, type MapViewState } from "@deck.gl/core";
 import DeckGL from "@deck.gl/react";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { NO_3D } from "../copy";
 import type { Pack } from "../data/types";
+import { closerViewCenter } from "../sim/closer-view";
 import { useStore } from "../store/store";
+import { cameraTarget, clampViewState } from "./camera";
 import { buildingsLayer } from "./layers/buildings";
 import { contextLayer } from "./layers/context";
 import { roadsLayer } from "./layers/roads";
 import { openingViewState } from "./opening-view";
 import { style } from "./style";
 
+const CONTROLLER = {
+  dragPan: true,
+  dragRotate: true,
+  scrollZoom: true,
+  touchZoom: true,
+  keyboard: true,
+  doubleClickZoom: true,
+};
+
 export function CityMap({ pack }: { pack: Pack }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [supported, setSupported] = useState<boolean | null>(null);
   const [height, setHeight] = useState<number | null>(null);
+  const [viewState, setViewState] = useState<MapViewState | null>(null);
   const [drawnTiles, setDrawnTiles] = useState(0);
   const drawnTilesRef = useRef(0);
+  const lastCameraSeqRef = useRef(0);
   const gl = useStore((s) => s.gl);
+  const camera = useStore((s) => s.camera);
+
+  function writeProbe(name: string, value: string) {
+    containerRef.current
+      ?.closest<HTMLElement>('[data-island="city-demo"]')
+      ?.setAttribute(`data-${name}`, value);
+  }
 
   useLayoutEffect(() => {
     const probe = document.createElement("canvas").getContext("webgl2");
@@ -26,10 +46,60 @@ export function CityMap({ pack }: { pack: Pack }) {
     if (!ok) useStore.getState().setGl("unsupported");
   }, []);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: sets the opening view once per mount, like the probe it follows
   useLayoutEffect(() => {
     if (!supported || !containerRef.current) return;
-    setHeight(containerRef.current.clientHeight);
+    const h = containerRef.current.clientHeight;
+    setHeight(h);
+    const opening = openingViewState(
+      pack.world.city.center,
+      style["map-camera"],
+      h,
+    );
+    setViewState(opening);
+    writeProbe("camera", "whole");
+    writeProbe("zoom", opening.zoom.toFixed(3));
   }, [supported]);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: fires only on a new camera.seq, never on pack, viewState or t
+  useEffect(() => {
+    if (camera.seq === 0) return;
+    if (camera.seq === lastCameraSeqRef.current) return;
+    if (viewState === null || height === null || !containerRef.current) return;
+    lastCameraSeqRef.current = camera.seq;
+
+    const closerCenter = closerViewCenter(pack);
+    const target = cameraTarget(camera, {
+      center: pack.world.city.center,
+      closerCenter,
+      heightPx: containerRef.current.clientHeight,
+      reducedMotion:
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ??
+        false,
+    });
+    if (target === null) return;
+
+    const { transitionDuration, transitionInterpolator, ...rest } = target;
+    const unchanged =
+      rest.longitude === viewState.longitude &&
+      rest.latitude === viewState.latitude &&
+      rest.zoom === viewState.zoom &&
+      rest.pitch === viewState.pitch &&
+      rest.bearing === viewState.bearing;
+
+    if (transitionDuration === 0 || unchanged) {
+      setViewState(rest);
+      writeProbe("camera", camera.preset);
+      writeProbe("zoom", rest.zoom.toFixed(3));
+    } else {
+      setViewState({
+        ...rest,
+        transitionDuration,
+        transitionInterpolator,
+        onTransitionEnd: () => writeProbe("camera", camera.preset),
+      });
+    }
+  }, [camera]);
 
   const view = useMemo(
     () => new MapView({ fovy: style["map-camera"]["fov-deg"], repeat: false }),
@@ -58,20 +128,22 @@ export function CityMap({ pack }: { pack: Pack }) {
   return (
     <div
       ref={containerRef}
-      className="absolute inset-0"
+      className="absolute inset-0 has-[.deck-events-root:focus-visible]:outline-2 has-[.deck-events-root:focus-visible]:-outline-offset-2 has-[.deck-events-root:focus-visible]:outline-teal"
       style={{ backgroundColor: style["map-night-ground"] }}
       data-building-tiles={drawnTiles}
     >
-      {height != null && (
+      {viewState != null && (
         <DeckGL
           views={view}
-          initialViewState={openingViewState(
-            pack.world.city.center,
-            style["map-camera"],
-            height,
-          )}
-          controller={false}
+          viewState={viewState}
+          controller={CONTROLLER}
           layers={layers}
+          onViewStateChange={({ viewState: next }) => {
+            const v = clampViewState(next, pack.world.city.box);
+            setViewState(v);
+            writeProbe("zoom", v.zoom.toFixed(3));
+            return v;
+          }}
           onAfterRender={() => {
             if (useStore.getState().gl !== "ok")
               useStore.getState().setGl("ok");

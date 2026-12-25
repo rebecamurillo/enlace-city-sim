@@ -72,7 +72,7 @@ test("About opens and closes", async ({ page }) => {
 
   await button.click();
   await expect(dialog).toBeVisible();
-  await page.getByRole("button", { name: ABOUT_CLOSE }).click();
+  await dialog.getByRole("button", { name: ABOUT_CLOSE }).click();
   await expect(dialog).toBeHidden();
   await expect(button).toBeFocused();
 });
