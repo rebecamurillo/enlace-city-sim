@@ -6,6 +6,13 @@ export const PAGE_TITLE = "One delivery day, three market rules — Enlace";
 export const MAP_REGION_LABEL = "City map";
 export const PANEL_LABEL = "Comparison panel";
 
+export const LOADING_CITY = "Loading the city…";
+export const STILL_LOADING =
+  "Still loading — this can take longer on a slow connection.";
+export const LOAD_FAILED =
+  "The day's data could not load. Check your connection, then reload the page.";
+export const RELOAD = "Reload";
+
 export const BRAND_NAME = "Enlace";
 
 export const CLAIM =

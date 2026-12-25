@@ -15,6 +15,7 @@ const OPTION_CLASS =
 export function RuleSwitch() {
   const market = useStore((s) => s.market);
   const pack = useStore((s) => s.pack);
+  const load = useStore((s) => s.load);
   const setMarket = useStore((s) => s.setMarket);
   const [announcement, setAnnouncement] = useState("");
 
@@ -39,7 +40,7 @@ export function RuleSwitch() {
               value={id}
               className="sr-only"
               checked={market === id}
-              disabled={!pack?.markets[id]}
+              disabled={load !== "ready" || !pack?.markets[id]}
               onChange={() => choose(id)}
             />
             {RULE_NAMES[id]}
