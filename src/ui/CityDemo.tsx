@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { MAP_REGION_LABEL, PANEL_LABEL } from "../copy";
 import { loadPack } from "../data/loader";
 import { useStore } from "../store/store";
+import { ComparisonTable } from "./ComparisonTable";
 import { Credit } from "./Credit";
 import { Header } from "./Header";
 import { RuleSwitch } from "./RuleSwitch";
@@ -28,6 +29,7 @@ export default function CityDemo() {
         className="flex flex-col bg-graphite border-l border-line p-lg"
       >
         <RuleSwitch />
+        {pack && <ComparisonTable pack={pack} />}
         {pack && <SmallPrint pack={pack} />}
       </aside>
       <footer className="col-span-2 flex items-center justify-end px-lg bg-graphite border-t border-line">

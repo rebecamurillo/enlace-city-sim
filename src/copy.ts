@@ -1,4 +1,5 @@
 import type { Market } from "./data/types";
+import type { TableFigure } from "./sim/table";
 
 export const PAGE_TITLE = "One delivery day, three market rules — Enlace";
 
@@ -36,8 +37,18 @@ export const SHOWING_RULE = "Showing {rule}";
 export const ILLUSTRATIVE =
   "The numbers are illustrative, not calibrated. Simulated with MarketLab {version}.";
 
+export const VAN_UTILISATION_NOTE =
+  "Van utilisation is the share of the vans' load capacity in use.";
+
+export const COST_PER_DELIVERY_NOTE =
+  "Cost per delivery is the day's operating cost, with the fleet paid all day, divided by the {deliveries} deliveries.";
+
 export const SMALL_PRINT =
-  "Change shown against independent operations. Cost per delivery is the day's operating cost, with the fleet paid all day, divided by the {deliveries} deliveries. Van utilisation is the share of the vans' load capacity in use. " +
+  "Change shown against independent operations. " +
+  COST_PER_DELIVERY_NOTE +
+  " " +
+  VAN_UTILISATION_NOTE +
+  " " +
   ILLUSTRATIVE;
 
 export const CREDIT = "© OpenStreetMap contributors, Open Database License";
@@ -59,6 +70,29 @@ export const ABOUT_SOURCE =
   "Every vehicle movement, delivery and figure comes from a MarketLab run of the same day under each rule; nothing is hand-edited.";
 
 export const ABOUT_MAP_CREDIT = `Map data ${CREDIT}.`;
+
+export const TABLE_ROW_LABELS: Record<TableFigure, string> = {
+  km_total: "Distance driven",
+  empty_distance_share: "Share of distance driven empty",
+  capacity_in_use: "Van utilisation",
+  co2_kg: "Emissions",
+  cost_per_delivery: "Cost per delivery",
+};
+
+export const TABLE_UNITS: Partial<Record<TableFigure, string>> = {
+  km_total: "km",
+  co2_kg: "kg CO₂",
+};
+
+export const TABLE_COLUMN_HEADERS: Record<Market, string> = {
+  independent: "Independent",
+  sharing: RULE_NAMES.sharing,
+  auction: RULE_NAMES.auction,
+};
+
+export const ON_THE_MAP = "On the map";
+export const INFO_MARK = "ⓘ";
+export const EXPLAIN_FIGURE = "What {figure} means";
 
 export function fillTemplate(
   template: string,
