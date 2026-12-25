@@ -29,6 +29,10 @@ export const RULE_DESCRIPTIONS: Record<Market, string> = {
     "Every order is offered to all three companies. Each bids the price it would deliver for; the lowest bid wins, and the winner is paid the second-lowest bid.",
 };
 
+export const RULE_SWITCH_LABEL = "Market rule";
+
+export const SHOWING_RULE = "Showing {rule}";
+
 export const ILLUSTRATIVE =
   "The numbers are illustrative, not calibrated. Simulated with MarketLab {version}.";
 

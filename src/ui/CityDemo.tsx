@@ -4,6 +4,7 @@ import { loadPack } from "../data/loader";
 import { useStore } from "../store/store";
 import { Credit } from "./Credit";
 import { Header } from "./Header";
+import { RuleSwitch } from "./RuleSwitch";
 import { SmallPrint } from "./SmallPrint";
 
 export default function CityDemo() {
@@ -26,6 +27,7 @@ export default function CityDemo() {
         aria-label={PANEL_LABEL}
         className="flex flex-col bg-graphite border-l border-line p-lg"
       >
+        <RuleSwitch />
         {pack && <SmallPrint pack={pack} />}
       </aside>
       <footer className="col-span-2 flex items-center justify-end px-lg bg-graphite border-t border-line">
