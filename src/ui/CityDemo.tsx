@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { MAP_REGION_LABEL, PANEL_LABEL } from "../copy";
 import { loadPack } from "../data/loader";
+import { CityMap } from "../map/CityMap";
 import { useStore } from "../store/store";
 import { ComparisonTable } from "./ComparisonTable";
 import { Credit } from "./Credit";
@@ -12,6 +13,7 @@ import { SmallPrint } from "./SmallPrint";
 export default function CityDemo() {
   const load = useStore((s) => s.load);
   const pack = useStore((s) => s.pack);
+  const gl = useStore((s) => s.gl);
 
   useEffect(() => {
     loadPack();
@@ -21,10 +23,12 @@ export default function CityDemo() {
     <div
       data-island="city-demo"
       data-ready={load === "ready" ? "true" : undefined}
+      data-gl={gl}
       className="grid h-dvh grid-cols-[1fr_var(--spacing-panel-width)] grid-rows-[var(--spacing-header-height)_1fr_var(--spacing-footer-height)]"
     >
       <Header />
       <section aria-label={MAP_REGION_LABEL} className="relative bg-damson">
+        {load === "ready" && pack && <CityMap pack={pack} />}
         <LoadStates />
       </section>
       <aside

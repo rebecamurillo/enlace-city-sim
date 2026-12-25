@@ -12,6 +12,8 @@ export const STILL_LOADING =
 export const LOAD_FAILED =
   "The day's data could not load. Check your connection, then reload the page.";
 export const RELOAD = "Reload";
+export const NO_3D =
+  "This demo needs a browser with 3D graphics turned on. Try a current version of Chrome, Edge, Firefox or Safari.";
 
 export const BRAND_NAME = "Enlace";
 
