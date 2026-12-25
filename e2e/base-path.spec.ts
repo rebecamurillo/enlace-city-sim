@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const ISLAND_SELECTOR = '[data-island="placeholder"]';
+const ISLAND_SELECTOR = '[data-island="city-demo"]';
 
 test("every asset the page loads is served under the site's base path", async ({
   page,
@@ -11,7 +11,11 @@ test("every asset the page loads is served under the site's base path", async ({
   });
 
   await page.goto("./");
-  await expect(page.locator(ISLAND_SELECTOR)).toBeAttached();
+  await expect(page.locator(ISLAND_SELECTOR)).toHaveAttribute(
+    "data-ready",
+    "true",
+    { timeout: 60_000 },
+  );
 
   const pageUrl = new URL(page.url());
   const basePath = pageUrl.pathname;
@@ -33,7 +37,11 @@ test("no element in the live DOM links to a path outside the base path", async (
   page,
 }) => {
   await page.goto("./");
-  await expect(page.locator(ISLAND_SELECTOR)).toBeAttached();
+  await expect(page.locator(ISLAND_SELECTOR)).toHaveAttribute(
+    "data-ready",
+    "true",
+    { timeout: 60_000 },
+  );
 
   const basePath = new URL(page.url()).pathname;
   const rootAbsolute = await page.evaluate(() => {

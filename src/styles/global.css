@@ -1,1 +1,43 @@
 @import "tailwindcss";
+
+@theme {
+  --color-graphite: #1c1b3d;
+  --color-damson: #121233;
+  --color-slate: #565474;
+  --color-pewter: #9594ae;
+  --color-vellum: #e7e6f0;
+  --color-line: #3a3860;
+  --color-teal: #0aa0be;
+  --color-on-teal: #121233;
+
+  --font-ui: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-figure: "Reddit Mono", ui-monospace, monospace;
+
+  --text-ui: 13px;
+  --text-ui--line-height: 1.45;
+  --text-brand: 16px;
+  --text-claim: 13px;
+  --text-label-sm: 11px;
+  --text-figure: 12px;
+  --text-clock: 15px;
+  --text-fine: 11px;
+  --text-fine--line-height: 1.4;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-full: 9999px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 6px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-header-height: 52px;
+  --spacing-footer-height: 52px;
+  --spacing-panel-width: 400px;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
