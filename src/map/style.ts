@@ -11,6 +11,13 @@ export interface MapStyle {
   "map-night-wall-shade": string;
   "map-night-roof": string;
   "map-night-windows": string;
+  "map-night-windows-grid": {
+    "min-height-m": number;
+    "first-m": number;
+    "spacing-m": number;
+    "band-m": number;
+    "dash-m": [number, number];
+  };
   "map-night-pending": string;
   "map-night-van-outline": string;
   "company-outline": string;
@@ -54,6 +61,13 @@ export const style: MapStyle = {
   "map-night-wall-shade": "#262548",
   "map-night-roof": "#3A3A66",
   "map-night-windows": "rgba(255,204,128,0.55)",
+  "map-night-windows-grid": {
+    "min-height-m": 12,
+    "first-m": 4,
+    "spacing-m": 3.2,
+    "band-m": 1.2,
+    "dash-m": [1.5, 2.5],
+  },
   "map-night-pending": "#C9C7E6",
   "map-night-van-outline": "#FFFFFF",
   "company-outline": "#FFFFFF",

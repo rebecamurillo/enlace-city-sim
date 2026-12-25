@@ -4,6 +4,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { NO_3D } from "../copy";
 import type { Pack } from "../data/types";
 import { useStore } from "../store/store";
+import { buildingsLayer } from "./layers/buildings";
 import { contextLayer } from "./layers/context";
 import { roadsLayer } from "./layers/roads";
 import { openingViewState } from "./opening-view";
@@ -13,6 +14,8 @@ export function CityMap({ pack }: { pack: Pack }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [supported, setSupported] = useState<boolean | null>(null);
   const [height, setHeight] = useState<number | null>(null);
+  const [drawnTiles, setDrawnTiles] = useState(0);
+  const drawnTilesRef = useRef(0);
   const gl = useStore((s) => s.gl);
 
   useLayoutEffect(() => {
@@ -37,8 +40,11 @@ export function CityMap({ pack }: { pack: Pack }) {
     () => [
       contextLayer(pack.city.context, null, style),
       roadsLayer(pack.city.roads, null, style),
+      ...Object.values(pack.city.buildings ?? {}).flatMap((t) =>
+        t ? [buildingsLayer(t, null, style)] : [],
+      ),
     ],
-    [pack.city.context, pack.city.roads],
+    [pack.city.context, pack.city.roads, pack.city.buildings],
   );
 
   if (supported === false || gl === "unsupported") {
@@ -54,6 +60,7 @@ export function CityMap({ pack }: { pack: Pack }) {
       ref={containerRef}
       className="absolute inset-0"
       style={{ backgroundColor: style["map-night-ground"] }}
+      data-building-tiles={drawnTiles}
     >
       {height != null && (
         <DeckGL
@@ -68,6 +75,13 @@ export function CityMap({ pack }: { pack: Pack }) {
           onAfterRender={() => {
             if (useStore.getState().gl !== "ok")
               useStore.getState().setGl("ok");
+            const count = layers.filter((l) =>
+              l.id.startsWith("buildings-"),
+            ).length;
+            if (drawnTilesRef.current !== count) {
+              drawnTilesRef.current = count;
+              setDrawnTiles(count);
+            }
           }}
           onError={() => {
             if (useStore.getState().gl === "unknown") {
@@ -76,6 +90,28 @@ export function CityMap({ pack }: { pack: Pack }) {
           }}
         />
       )}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0"
+        style={{
+          height: `${style["map-light"]["blur-top"] * 100}%`,
+          backdropFilter: `blur(${style["map-light"]["blur-px"]}px)`,
+          WebkitBackdropFilter: `blur(${style["map-light"]["blur-px"]}px)`,
+          maskImage: "linear-gradient(to bottom, black, transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0"
+        style={{
+          height: `${style["map-light"]["blur-bottom"] * 100}%`,
+          backdropFilter: `blur(${style["map-light"]["blur-px"]}px)`,
+          WebkitBackdropFilter: `blur(${style["map-light"]["blur-px"]}px)`,
+          maskImage: "linear-gradient(to top, black, transparent)",
+          WebkitMaskImage: "linear-gradient(to top, black, transparent)",
+        }}
+      />
     </div>
   );
 }

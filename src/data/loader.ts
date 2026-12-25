@@ -80,6 +80,9 @@ export async function loadPack(): Promise<void> {
     };
     useStore.getState().setPack(pack);
     useStore.getState().setLoad("ready");
+    // React commits data-ready in a microtask after the store update; yielding one
+    // task makes every building tile request start after the page shows it is usable.
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
 
     const center = world.city.center;
     const tiles = [...manifest.city.building_tiles].sort(
