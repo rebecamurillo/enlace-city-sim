@@ -6,6 +6,7 @@ import {
   formatClock,
   formatCo2Kg,
   formatCostPerDelivery,
+  formatCount,
   formatKm,
   formatShare,
 } from "./format";
@@ -46,6 +47,14 @@ describe("formatCo2Kg", () => {
 describe("formatCostPerDelivery", () => {
   it("keeps two decimals", () => {
     expect(formatCostPerDelivery(24.256)).toBe("24.26");
+  });
+});
+
+describe("formatCount", () => {
+  it("an integer count has no decimals and no grouping", () => {
+    expect(formatCount(100)).toBe("100");
+    expect(formatCount(42)).toBe("42");
+    expect(formatCount(12)).toBe("12");
   });
 });
 

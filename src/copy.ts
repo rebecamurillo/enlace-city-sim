@@ -1,4 +1,69 @@
+import type { Market } from "./data/types";
+
 export const PAGE_TITLE = "One delivery day, three market rules — Enlace";
 
 export const MAP_REGION_LABEL = "City map";
 export const PANEL_LABEL = "Comparison panel";
+
+export const BRAND_NAME = "Enlace";
+
+export const CLAIM =
+  "Same delivery day, three market rules. Coordinating through a market cuts distance and empty running compared with each company working alone.";
+
+export const ABOUT_LINK = "About this demo";
+export const ABOUT_TITLE = "About this demo";
+export const ABOUT_CLOSE = "Close";
+
+export const RULE_NAMES: Record<Market, string> = {
+  independent: "Independent operations",
+  sharing: "Capacity sharing",
+  auction: "Auction",
+};
+
+export const RULE_DESCRIPTIONS: Record<Market, string> = {
+  independent:
+    "Each company delivers its own orders with its own vans. No orders change hands.",
+  sharing:
+    "Each company keeps its own orders. A partner company takes one only when the owner cannot deliver it, or when the partner's cost is at least 20% lower. The order is then paid at the midpoint of the two costs. This rule is illustrative.",
+  auction:
+    "Every order is offered to all three companies. Each bids the price it would deliver for; the lowest bid wins, and the winner is paid the second-lowest bid.",
+};
+
+export const ILLUSTRATIVE =
+  "The numbers are illustrative, not calibrated. Simulated with MarketLab {version}.";
+
+export const SMALL_PRINT =
+  "Change shown against independent operations. Cost per delivery is the day's operating cost, with the fleet paid all day, divided by the {deliveries} deliveries. Van utilisation is the share of the vans' load capacity in use. " +
+  ILLUSTRATIVE;
+
+export const CREDIT = "© OpenStreetMap contributors, Open Database License";
+export const OSM_COPYRIGHT_URL = "https://www.openstreetmap.org/copyright";
+
+export const ABOUT_INTRO =
+  "The page plays one delivery day in Providencia and Las Condes, Santiago: three fictional companies, {vans} vans and {orders} orders over {hours} hours. The same day is played under three market rules. Only the rule changes.";
+
+export const ABOUT_RULES_HEADING = "The three rules";
+
+export const ABOUT_FIGURES_HEADING = "The figures";
+
+export const ABOUT_FIGURES =
+  "Distance driven, the share of it driven empty, van utilisation (the share of the vans' load capacity in use), emissions, and cost per delivery: the day's operating cost, with the fleet paid all day, divided by the {deliveries} deliveries.";
+
+export const ABOUT_SOURCE_HEADING = "Where they come from";
+
+export const ABOUT_SOURCE =
+  "Every vehicle movement, delivery and figure comes from a MarketLab run of the same day under each rule; nothing is hand-edited.";
+
+export const ABOUT_MAP_CREDIT = `Map data ${CREDIT}.`;
+
+export function fillTemplate(
+  template: string,
+  values: Record<string, string>,
+): string {
+  return template.replace(/\{(\w+)\}/g, (_match, key: string) => {
+    if (!(key in values)) {
+      throw new Error(`fillTemplate: no value for placeholder "{${key}}"`);
+    }
+    return values[key];
+  });
+}

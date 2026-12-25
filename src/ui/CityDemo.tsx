@@ -2,9 +2,13 @@ import { useEffect } from "react";
 import { MAP_REGION_LABEL, PANEL_LABEL } from "../copy";
 import { loadPack } from "../data/loader";
 import { useStore } from "../store/store";
+import { Credit } from "./Credit";
+import { Header } from "./Header";
+import { SmallPrint } from "./SmallPrint";
 
 export default function CityDemo() {
   const load = useStore((s) => s.load);
+  const pack = useStore((s) => s.pack);
 
   useEffect(() => {
     loadPack();
@@ -16,13 +20,17 @@ export default function CityDemo() {
       data-ready={load === "ready" ? "true" : undefined}
       className="grid h-dvh grid-cols-[1fr_var(--spacing-panel-width)] grid-rows-[var(--spacing-header-height)_1fr_var(--spacing-footer-height)]"
     >
-      <header className="col-span-2 bg-graphite border-b border-line" />
+      <Header />
       <section aria-label={MAP_REGION_LABEL} className="bg-damson" />
       <aside
         aria-label={PANEL_LABEL}
-        className="bg-graphite border-l border-line p-lg"
-      />
-      <footer className="col-span-2 bg-graphite border-t border-line" />
+        className="flex flex-col bg-graphite border-l border-line p-lg"
+      >
+        {pack && <SmallPrint pack={pack} />}
+      </aside>
+      <footer className="col-span-2 flex items-center justify-end px-lg bg-graphite border-t border-line">
+        <Credit />
+      </footer>
     </div>
   );
 }

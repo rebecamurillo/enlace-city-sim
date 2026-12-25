@@ -20,6 +20,10 @@ export function formatCostPerDelivery(cost: number): string {
   return cost.toFixed(2);
 }
 
+export function formatCount(n: number): string {
+  return String(Math.round(n));
+}
+
 export function formatClock(seconds: number, startLabel: string): string {
   const [startHours, startMinutes] = startLabel.split(":").map(Number);
   const totalMinutes =
