@@ -9,6 +9,7 @@ import { cameraTarget, clampViewState } from "./camera";
 import { buildingsLayer } from "./layers/buildings";
 import { contextLayer } from "./layers/context";
 import { roadsLayer } from "./layers/roads";
+import { warehousesLayer } from "./layers/warehouses";
 import { openingViewState } from "./opening-view";
 import { style } from "./style";
 
@@ -107,14 +108,24 @@ export function CityMap({ pack }: { pack: Pack }) {
   );
 
   const layers = useMemo(
-    () => [
-      contextLayer(pack.city.context, null, style),
-      roadsLayer(pack.city.roads, null, style),
-      ...Object.values(pack.city.buildings ?? {}).flatMap((t) =>
-        t ? [buildingsLayer(t, null, style)] : [],
-      ),
+    () =>
+      supported !== true
+        ? []
+        : [
+            contextLayer(pack.city.context, null, style),
+            roadsLayer(pack.city.roads, null, style),
+            ...Object.values(pack.city.buildings ?? {}).flatMap((t) =>
+              t ? [buildingsLayer(t, null, style)] : [],
+            ),
+            ...warehousesLayer(pack.world, null, style),
+          ],
+    [
+      pack.city.context,
+      pack.city.roads,
+      pack.city.buildings,
+      pack.world,
+      supported,
     ],
-    [pack.city.context, pack.city.roads, pack.city.buildings],
   );
 
   if (supported === false || gl === "unsupported") {

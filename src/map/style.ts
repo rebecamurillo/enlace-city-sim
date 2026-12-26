@@ -21,6 +21,15 @@ export interface MapStyle {
   "map-night-pending": string;
   "map-night-van-outline": string;
   "company-outline": string;
+  warehouse: {
+    "size-px": number;
+    "outline-px": number;
+    "radius-px": number;
+    "post-height-m": number;
+    "post-width-px": number;
+  };
+  "delivery-pending": { "ring-px": number };
+  "delivery-by-another-company": { "ring-px": number };
   van: {
     "outline-px": number;
     "radius-px": number;
@@ -72,6 +81,15 @@ export const style: MapStyle = {
   "map-night-pending": "#C9C7E6",
   "map-night-van-outline": "#FFFFFF",
   "company-outline": "#FFFFFF",
+  warehouse: {
+    "size-px": 18,
+    "outline-px": 2,
+    "radius-px": 3,
+    "post-height-m": 60,
+    "post-width-px": 3,
+  },
+  "delivery-pending": { "ring-px": 1.5 },
+  "delivery-by-another-company": { "ring-px": 2.5 },
   van: {
     "outline-px": 2,
     "radius-px": 3,

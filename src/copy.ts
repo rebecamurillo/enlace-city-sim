@@ -103,6 +103,10 @@ export const CAMERA_CONTROLS_LABEL = "Camera";
 export const CAMERA_WHOLE = "Whole area";
 export const CAMERA_CLOSER = "Closer view";
 
+export const LEGEND_LABEL = "Legend";
+export const LEGEND_OTHER_COMPANY = "Delivered by another company";
+export const LEGEND_PENDING = "Not yet delivered";
+
 export const ON_THE_MAP = "On the map";
 export const INFO_MARK = "ⓘ";
 export const EXPLAIN_FIGURE = "What {figure} means";

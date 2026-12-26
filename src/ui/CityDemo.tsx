@@ -7,6 +7,7 @@ import { CameraButtons } from "./CameraButtons";
 import { ComparisonTable } from "./ComparisonTable";
 import { Credit } from "./Credit";
 import { Header } from "./Header";
+import { Legend } from "./Legend";
 import { LoadStates } from "./LoadStates";
 import { RuleSwitch } from "./RuleSwitch";
 import { SmallPrint } from "./SmallPrint";
@@ -44,6 +45,7 @@ export default function CityDemo() {
         {load === "ready" && pack && gl !== "unsupported" && (
           <CameraButtons pack={pack} />
         )}
+        {load === "ready" && pack && <Legend world={pack.world} />}
         <LoadStates />
       </section>
       <footer className="col-span-2 flex items-center justify-end px-lg bg-graphite border-t border-line">
