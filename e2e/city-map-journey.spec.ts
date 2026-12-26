@@ -25,9 +25,7 @@ async function waitDrawn(page: Page) {
 }
 
 function cameraButtons(page: Page) {
-  const group = page
-    .getByRole("region", { name: MAP_REGION_LABEL })
-    .getByRole("group", { name: CAMERA_CONTROLS_LABEL });
+  const group = page.getByRole("group", { name: CAMERA_CONTROLS_LABEL });
   return {
     whole: group.getByRole("button", { name: CAMERA_WHOLE }),
     closer: group.getByRole("button", { name: CAMERA_CLOSER }),

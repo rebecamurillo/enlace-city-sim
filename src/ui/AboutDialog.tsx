@@ -42,7 +42,7 @@ export function AboutDialog({
     <dialog
       ref={dialogRef}
       aria-labelledby="about-dialog-heading"
-      className="m-auto p-0 bg-graphite text-vellum text-ui rounded-md border border-line max-w-xl backdrop:bg-damson/70"
+      className="m-auto p-0 bg-graphite text-vellum text-ui rounded-md border border-line max-w-xl backdrop:bg-damson/70 motion-reduce:transition-none motion-reduce:duration-0 motion-reduce:animate-none"
       onClose={onClose}
       onClick={(e) => {
         if (e.target === e.currentTarget) dialogRef.current?.close();

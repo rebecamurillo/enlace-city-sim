@@ -10,7 +10,7 @@ import type { Market } from "../data/types";
 import { MARKETS, useStore } from "../store/store";
 
 const OPTION_CLASS =
-  "flex flex-1 min-h-control items-center justify-center rounded-md border border-line px-xs text-center text-ui text-vellum cursor-pointer has-checked:bg-teal has-checked:border-teal has-checked:text-on-teal has-checked:font-semibold has-disabled:opacity-45 has-disabled:cursor-not-allowed has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-teal";
+  "flex flex-1 min-h-control items-center justify-center rounded-md border border-line px-xs text-center text-ui text-vellum cursor-pointer has-checked:bg-teal has-checked:border-teal has-checked:text-on-teal has-checked:font-semibold has-disabled:opacity-45 has-disabled:cursor-not-allowed has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-teal motion-reduce:transition-none motion-reduce:duration-0 motion-reduce:animate-none";
 
 export function RuleSwitch() {
   const market = useStore((s) => s.market);

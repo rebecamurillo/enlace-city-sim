@@ -17,7 +17,7 @@ export function CameraButtons({ pack }: { pack: Pack }) {
     <div
       role="group"
       aria-label={CAMERA_CONTROLS_LABEL}
-      className="absolute right-md top-md flex flex-col items-end gap-sm"
+      className="col-start-1 row-start-2 self-start justify-self-end m-md z-10 flex flex-col items-end gap-sm"
     >
       <button
         type="button"

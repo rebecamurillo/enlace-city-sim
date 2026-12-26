@@ -59,13 +59,13 @@ export default function CityDemo() {
         className="col-start-1 row-start-2 relative bg-damson"
       >
         {load === "ready" && pack && <CityMap pack={pack} />}
-        {load === "ready" && pack && gl !== "unsupported" && (
-          <CameraButtons pack={pack} />
-        )}
         {load === "ready" && pack && <Legend world={pack.world} />}
         <LoadStates />
       </section>
       <PlaybackFooter />
+      {load === "ready" && pack && gl !== "unsupported" && (
+        <CameraButtons pack={pack} />
+      )}
     </div>
   );
 }
