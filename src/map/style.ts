@@ -34,6 +34,7 @@ export interface MapStyle {
     "outline-px": number;
     "radius-px": number;
     "min-screen-px": [number, number];
+    "length-m": number;
     window: string;
   };
   trail: { "width-px": number };
@@ -94,6 +95,7 @@ export const style: MapStyle = {
     "outline-px": 2,
     "radius-px": 3,
     "min-screen-px": [11, 6],
+    "length-m": 6,
     window: "rgba(255,255,255,0.55)",
   },
   trail: { "width-px": 3.5 },

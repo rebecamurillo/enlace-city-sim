@@ -1,7 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { MAP_REGION_LABEL, PANEL_LABEL } from "../copy";
 import { loadPack } from "../data/loader";
 import { CityMap } from "../map/CityMap";
+import { startVansProbe } from "../map/vans-probe";
 import { startClock } from "../store/clock";
 import { useStore } from "../store/store";
 import { CameraButtons } from "./CameraButtons";
@@ -17,6 +18,7 @@ export default function CityDemo() {
   const load = useStore((s) => s.load);
   const pack = useStore((s) => s.pack);
   const gl = useStore((s) => s.gl);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     loadPack();
@@ -24,8 +26,14 @@ export default function CityDemo() {
 
   useEffect(() => startClock(), []);
 
+  useEffect(
+    () => (rootRef.current ? startVansProbe(rootRef.current) : undefined),
+    [],
+  );
+
   return (
     <div
+      ref={rootRef}
       data-island="city-demo"
       data-ready={load === "ready" ? "true" : undefined}
       data-gl={gl}

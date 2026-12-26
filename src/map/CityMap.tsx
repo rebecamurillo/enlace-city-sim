@@ -4,11 +4,14 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { NO_3D } from "../copy";
 import type { Pack } from "../data/types";
 import { closerViewCenter } from "../sim/closer-view";
+import { trails, vanStates } from "../sim/motion";
 import { useStore } from "../store/store";
 import { cameraTarget, clampViewState } from "./camera";
 import { buildingsLayer } from "./layers/buildings";
 import { contextLayer } from "./layers/context";
 import { roadsLayer } from "./layers/roads";
+import { trailsLayer } from "./layers/trails";
+import { vansLayer } from "./layers/vans";
 import { warehousesLayer } from "./layers/warehouses";
 import { openingViewState } from "./opening-view";
 import { style } from "./style";
@@ -32,6 +35,8 @@ export function CityMap({ pack }: { pack: Pack }) {
   const lastCameraSeqRef = useRef(0);
   const gl = useStore((s) => s.gl);
   const camera = useStore((s) => s.camera);
+  const t = useStore((s) => s.t);
+  const market = useStore((s) => s.market);
 
   function writeProbe(name: string, value: string) {
     containerRef.current
@@ -107,15 +112,15 @@ export function CityMap({ pack }: { pack: Pack }) {
     [],
   );
 
-  const layers = useMemo(
+  const staticLayers = useMemo(
     () =>
       supported !== true
         ? []
         : [
             contextLayer(pack.city.context, null, style),
             roadsLayer(pack.city.roads, null, style),
-            ...Object.values(pack.city.buildings ?? {}).flatMap((t) =>
-              t ? [buildingsLayer(t, null, style)] : [],
+            ...Object.values(pack.city.buildings ?? {}).flatMap((tile) =>
+              tile ? [buildingsLayer(tile, null, style)] : [],
             ),
             ...warehousesLayer(pack.world, null, style),
           ],
@@ -127,6 +132,20 @@ export function CityMap({ pack }: { pack: Pack }) {
       supported,
     ],
   );
+
+  const movingLayers = useMemo(() => {
+    if (supported !== true) return [];
+    if (!pack.markets?.[market]?.trips) return [];
+    const vans = vanStates(pack, market, t);
+    const trailRows = trails(pack, market, t);
+    if (!vans || !trailRows) return [];
+    return [
+      trailsLayer(pack.world, trailRows, style, t),
+      ...vansLayer(pack.world, vans, style),
+    ];
+  }, [pack, market, t, supported]);
+
+  const layers = [...staticLayers, ...movingLayers];
 
   if (supported === false || gl === "unsupported") {
     return (
