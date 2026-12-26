@@ -2,13 +2,14 @@ import { useEffect } from "react";
 import { MAP_REGION_LABEL, PANEL_LABEL } from "../copy";
 import { loadPack } from "../data/loader";
 import { CityMap } from "../map/CityMap";
+import { startClock } from "../store/clock";
 import { useStore } from "../store/store";
 import { CameraButtons } from "./CameraButtons";
 import { ComparisonTable } from "./ComparisonTable";
-import { Credit } from "./Credit";
 import { Header } from "./Header";
 import { Legend } from "./Legend";
 import { LoadStates } from "./LoadStates";
+import { PlaybackFooter } from "./PlaybackFooter";
 import { RuleSwitch } from "./RuleSwitch";
 import { SmallPrint } from "./SmallPrint";
 
@@ -20,6 +21,8 @@ export default function CityDemo() {
   useEffect(() => {
     loadPack();
   }, []);
+
+  useEffect(() => startClock(), []);
 
   return (
     <div
@@ -48,9 +51,7 @@ export default function CityDemo() {
         {load === "ready" && pack && <Legend world={pack.world} />}
         <LoadStates />
       </section>
-      <footer className="col-span-2 flex items-center justify-end px-lg bg-graphite border-t border-line">
-        <Credit />
-      </footer>
+      <PlaybackFooter />
     </div>
   );
 }

@@ -111,6 +111,19 @@ export const ON_THE_MAP = "On the map";
 export const INFO_MARK = "ⓘ";
 export const EXPLAIN_FIGURE = "What {figure} means";
 
+export const PLAY = "Play";
+export const PAUSE = "Pause";
+export const REPLAY = "Replay";
+export const RESTART = "Restart";
+export const PLAY_GLYPH = "▶";
+export const PAUSE_GLYPH = "❚❚";
+export const RESTART_GLYPH = "↺";
+export const TIMELINE_LABEL = "Time of day";
+export const SPEED_LABEL = "Playback speed";
+export const SPEED_OPTION = "{factor}× · {minutes} min day";
+export const DAY_COMPLETE = "{clock} · Day complete";
+export const PLAYBACK_LABEL = "Playback";
+
 export function fillTemplate(
   template: string,
   values: Record<string, string>,
