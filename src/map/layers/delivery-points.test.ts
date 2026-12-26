@@ -55,7 +55,9 @@ describe("deliveryPointsLayer", () => {
     expect(pendingProps.getLineColor).toEqual(
       toRgba(style["map-night-pending"]),
     );
-    expect(pendingProps.getLineWidth).toBe(style["delivery-pending"]["ring-px"]);
+    expect(pendingProps.getLineWidth).toBe(
+      style["delivery-pending"]["ring-px"],
+    );
     expect(pendingProps.getRadius).toBe(style["delivery-pending"]["radius-px"]);
     const pendingGetPosition = pendingProps.getPosition as (d: {
       position: [number, number];
@@ -104,6 +106,7 @@ describe("deliveryPointsLayer", () => {
       ownerColor: [number, number, number, number];
     }[];
     expect(ownerRingData).toHaveLength(1);
+    expect(ownerRingProps.stroked).toBe(true);
     expect(ownerRingProps.filled).toBe(false);
     expect(ownerRingProps.getLineWidth).toBe(
       style["delivery-by-another-company"]["ring-px"],

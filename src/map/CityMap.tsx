@@ -5,10 +5,12 @@ import { NO_3D } from "../copy";
 import type { Pack } from "../data/types";
 import { closerViewCenter } from "../sim/closer-view";
 import { trails, vanStates } from "../sim/motion";
+import { pointStates } from "../sim/points";
 import { useStore } from "../store/store";
 import { cameraTarget, clampViewState } from "./camera";
 import { buildingsLayer } from "./layers/buildings";
 import { contextLayer } from "./layers/context";
+import { deliveryPointsLayer } from "./layers/delivery-points";
 import { roadsLayer } from "./layers/roads";
 import { trailsLayer } from "./layers/trails";
 import { vansLayer } from "./layers/vans";
@@ -139,7 +141,11 @@ export function CityMap({ pack }: { pack: Pack }) {
     const vans = vanStates(pack, market, t);
     const trailRows = trails(pack, market, t);
     if (!vans || !trailRows) return [];
+    const points = pack.markets[market]?.orders
+      ? pointStates(pack, market, t)
+      : null;
     return [
+      ...(points ? deliveryPointsLayer(pack.world, points, style) : []),
       trailsLayer(pack.world, trailRows, style, t),
       ...vansLayer(pack.world, vans, style),
     ];

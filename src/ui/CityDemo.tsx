@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { MAP_REGION_LABEL, PANEL_LABEL } from "../copy";
 import { loadPack } from "../data/loader";
 import { CityMap } from "../map/CityMap";
+import { startPointsProbe } from "../map/points-probe";
 import { startVansProbe } from "../map/vans-probe";
 import { startClock } from "../store/clock";
 import { useStore } from "../store/store";
@@ -28,6 +29,11 @@ export default function CityDemo() {
 
   useEffect(
     () => (rootRef.current ? startVansProbe(rootRef.current) : undefined),
+    [],
+  );
+
+  useEffect(
+    () => (rootRef.current ? startPointsProbe(rootRef.current) : undefined),
     [],
   );
 
