@@ -28,8 +28,9 @@ export interface MapStyle {
     "post-height-m": number;
     "post-width-px": number;
   };
-  "delivery-pending": { "ring-px": number };
-  "delivery-by-another-company": { "ring-px": number };
+  "delivery-pending": { "ring-px": number; "radius-px": number };
+  "delivery-done": { "radius-px": number };
+  "delivery-by-another-company": { "ring-px": number; "radius-px": number };
   van: {
     "outline-px": number;
     "radius-px": number;
@@ -89,8 +90,9 @@ export const style: MapStyle = {
     "post-height-m": 60,
     "post-width-px": 3,
   },
-  "delivery-pending": { "ring-px": 1.5 },
-  "delivery-by-another-company": { "ring-px": 2.5 },
+  "delivery-pending": { "ring-px": 1.5, "radius-px": 3.5 },
+  "delivery-done": { "radius-px": 4 },
+  "delivery-by-another-company": { "ring-px": 2.5, "radius-px": 7 },
   van: {
     "outline-px": 2,
     "radius-px": 3,
