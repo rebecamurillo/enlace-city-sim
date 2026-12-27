@@ -12,6 +12,7 @@ import {
   CAMERA_WHOLE,
   EXPLAIN_FIGURE,
   fillTemplate,
+  ON_THE_MAP,
   PANEL_LABEL,
   PAUSE,
   PLAY,
@@ -103,13 +104,13 @@ test("Presented", async ({ page }) => {
     ),
   ).toHaveText("\u221240.8%");
   await expect(page.locator('th[data-market="sharing"]')).toContainText(
-    "On the map",
+    ON_THE_MAP,
     { timeout: 60_000 },
   );
 
   await choose(page, "auction");
   await expect(page.locator('th[data-market="auction"]')).toContainText(
-    "On the map",
+    ON_THE_MAP,
     { timeout: 60_000 },
   );
 });
@@ -190,7 +191,14 @@ test("the tab order", async ({ page }) => {
   for (let i = 0; i < 60; i++) {
     await page.keyboard.press("Tab");
     const key = await page.evaluate(
-      ({ aboutLink, restartText, cameraWhole, cameraCloser, infoPrefix }) => {
+      ({
+        aboutLink,
+        restartText,
+        cameraWhole,
+        cameraCloser,
+        infoPrefix,
+        playLabel,
+      }) => {
         const el = document.activeElement as HTMLElement | null;
         if (!el) return "other";
 
@@ -213,7 +221,7 @@ test("the tab order", async ({ page }) => {
         if (el.classList.contains("deck-events-root")) {
           return "map";
         }
-        if (el.getAttribute("aria-label") === "Play") {
+        if (el.getAttribute("aria-label") === playLabel) {
           return "play";
         }
         if (
@@ -248,6 +256,7 @@ test("the tab order", async ({ page }) => {
         cameraWhole: CAMERA_WHOLE,
         cameraCloser: CAMERA_CLOSER,
         infoPrefix,
+        playLabel: PLAY,
       },
     );
     recorded.push(key as TabKey);

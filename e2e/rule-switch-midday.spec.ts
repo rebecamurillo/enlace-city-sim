@@ -1,15 +1,20 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { DAY_LENGTH_S } from "../src/constants";
 import {
+  fillTemplate,
   ON_THE_MAP,
   PAUSE,
   PLAY,
   RULE_NAMES,
   RULE_SWITCH_LABEL,
+  SPEED_LABEL,
+  SPEED_OPTION,
   TIMELINE_LABEL,
 } from "../src/copy";
 import type { Market } from "../src/data/types";
+import { formatCount } from "../src/sim/format";
 import { MARKETS } from "../src/store/store";
 
 const ISLAND_SELECTOR = '[data-island="city-demo"]';
@@ -96,6 +101,20 @@ test("switching while playing keeps playing", async ({ page }) => {
   await page.goto("./");
   await waitReady(page);
   await expect(radio(page, "auction")).toBeEnabled({ timeout: 120_000 });
+
+  // The slowest speed gives the longest real-time window (a 6-minute day)
+  // before playback can complete on its own, so a slow click on the rule
+  // switch while playing (AGENTS.md trap 5) cannot race the day finishing.
+  await page
+    .getByRole("radiogroup", { name: SPEED_LABEL })
+    .getByText(
+      fillTemplate(SPEED_OPTION, {
+        factor: "120",
+        minutes: formatCount(DAY_LENGTH_S / 120 / 60),
+      }),
+      { exact: true },
+    )
+    .click();
 
   const clock = page.locator("[data-clock]");
   await page.getByRole("button", { name: PLAY, exact: true }).click();
