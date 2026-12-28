@@ -1,25 +1,15 @@
 import { expect, test } from "@playwright/test";
-import { ISLAND_LABEL } from "../src/islands/placeholder/label";
 
-const ISLAND_SELECTOR = '[data-island="placeholder"]';
+const ISLAND_SELECTOR = '[data-island="city-demo"]';
 
-test("the page mounts exactly one island and the island renders nothing", async ({
-  page,
-}) => {
+test("exactly one island mounts", async ({ page }) => {
   await page.goto("./");
 
   const islands = page.locator(ISLAND_SELECTOR);
   await expect(islands).toHaveCount(1);
-  await expect(islands).toBeEmpty();
-});
-
-test("the page shows the demo's name and no other visible text", async ({
-  page,
-}) => {
-  await page.goto("./");
-  await expect(page.locator(ISLAND_SELECTOR)).toBeAttached();
-
-  await expect(page.locator("body")).toHaveText(ISLAND_LABEL);
+  await expect(islands).toHaveAttribute("data-ready", "true", {
+    timeout: 60_000,
+  });
 });
 
 test("the island mounts without a page error or a console error", async ({
@@ -37,25 +27,23 @@ test("the island mounts without a page error or a console error", async ({
 
   await page.goto("./");
   await expect(page.locator(ISLAND_SELECTOR)).toHaveAttribute(
-    "data-stack-resolved",
+    "data-ready",
     "true",
+    { timeout: 60_000 },
   );
 
   expect(problems).toEqual([]);
 });
 
-test.describe("with JavaScript disabled", () => {
+test.describe("javascript disabled", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("the shell renders the name and the island never mounts", async ({
+  test("with JavaScript disabled the page answers 200 and the island never mounts", async ({
     page,
   }) => {
     const response = await page.goto("./");
     expect(response?.status()).toBe(200);
 
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      ISLAND_LABEL,
-    );
     await expect(page.locator(ISLAND_SELECTOR)).toHaveCount(0);
   });
 });

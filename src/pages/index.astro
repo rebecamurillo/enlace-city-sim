@@ -1,16 +1,19 @@
 ---
-import { ISLAND_LABEL } from "../islands/placeholder/label";
-import Placeholder from "../islands/placeholder/Placeholder";
+import "@fontsource-variable/inter";
+import "@fontsource/reddit-mono";
 import "../styles/global.css";
+import { PAGE_TITLE } from "../copy";
+import CityDemo from "../ui/CityDemo";
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{PAGE_TITLE}</title>
+    <link rel="icon" href="data:," />
   </head>
-  <body>
-    <h1>{ISLAND_LABEL}</h1>
-    <Placeholder client:only="react" />
+  <body class="bg-graphite font-ui text-ui text-vellum">
+    <CityDemo client:only="react" />
   </body>
 </html>
